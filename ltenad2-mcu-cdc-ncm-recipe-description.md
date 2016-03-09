@@ -55,7 +55,7 @@ The specific network settings are required to establish communication between MC
 * PC is connected to BeagleBone Black through Ethernet connector.
 * MCU and PC are just aliases in this case. In a fact, both of them can be any kind of devices with USB or ethernet interface. For instance two PC'c, two Raspberry's etc.
 
-Becouse of packet forwarding, there have to be static IP addresses set on  MCU and PC side. Network mask is optional parameter in case of give internet access to BeagleBone Black from PC or MCU. In this case defaiul gateway on BeagleBone Black have to by set to PC IP address or MCU IP address.
+Becouse of packet forwarding, there have to be static IP addresses set on  MCU and PC side. Network mask is optional parameter in case of giving internet access to BeagleBone Black from PC or MCU. In this case default gateway on BeagleBone Black have to by set to PC IP address or MCU IP address.
 
 ## MCU network settings
 
