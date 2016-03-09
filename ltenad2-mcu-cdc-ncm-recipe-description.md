@@ -64,9 +64,38 @@ Optional network mask: 255.255.255.252
 
 ## PC network settings
 
-
 Required static IP address: 192.168.11.1<br/>
 Optional network mask: 255.255.255.252
 
 ## BeagleBone network settings
+
+Network settings on BeagleBone Blask are done the same way as the usb kernel module settings by [mount-usb-gadget](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/files/mount-usb-gadget) file. This file is placed to /etc/init.d/ directory and is executed during startup. 
+ 
+### Interface usb0
+Required static IP address: 192.168.140.218<br/>
+Optional network mask: 255.255.255.252
+
+### Interface eth0
+Required static IP address: 192.168.11.2<br/>
+Optional network mask: 255.255.255.252
+
 ## BeagleBone packet forwarding
+Packet forwarding rules are set for specified IP address and ports TCP/UDP ports: 23451, 451. If necessary additional rules can be added to rules record or existing rules can be changed. Existing forwarding rules are set by this commands:
+
+Packet forwarding start:
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+Forward incomming TCP packets on eth0 interface to MCU:
+/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451
+
+Forward incomming UDP packets on eth0 interface to MCU:
+/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451
+
+Forward incomming TCP packets on usb0 interface to PC:
+/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451
+
+Forward incomming UDP packets on usb0 interface to PC:
+/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451
+
+To list statistics and active forward channels on running BeagleBoard Bone type command:
+/usr/sbin/iptables -t nat -L -n -v
