@@ -26,17 +26,23 @@ To configure VLAN on vitual ethernet over USB is needed CDC_NCM module. The modu
 * cdc_subset
 * cdc_ether
 * usbnet
-* g_ether
 
 Physical location of modules on file system:
-
+/lib/modules/3.8.13/kernel/drivers/net/usb/cdc_ncm.ko
+/lib/modules/3.8.13/kernel/drivers/net/usb/cdc_subset.ko
+/lib/modules/3.8.13/kernel/drivers/net/usb/cdc_ether.ko
+/lib/modules/3.8.13/kernel/drivers/net/usb/usbnet.ko
 
 ## IP tables kernel modules
 To configure IP tables packet forwarding are xt modules needed:
 * xt_REDIRECT
 * xt_tcpudp
 * xt_nat
+
 Physical location of modules on file system:
+/lib/modules/3.8.13/kernel/net/netfilter/xt_REDIRECT.ko
+/lib/modules/3.8.13/kernel/net/netfilter/xt_tcpudp.ko
+/lib/modules/3.8.13/kernel/net/netfilter/xt_nat.ko
 
 Rest of required and dependent modules should be present automatically to iptables compilation.
 
