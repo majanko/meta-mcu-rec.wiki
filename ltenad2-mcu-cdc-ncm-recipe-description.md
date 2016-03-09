@@ -1,6 +1,6 @@
 ``In this case, BeagleBone Black is configured as connection of the MCU to the PC. Linux kernel is configured ot use CDC_NCM USB driver. In device is present virtual network device usb0. The device is configured as ethernet interface over USB. The output is shown on ifconfig -a command result:
 
-`eth0      Link encap:Ethernet  HWaddr 84:EB:18:E3:FD:2C`
+`eth0      Link encap:Ethernet  HWaddr 84:EB:18:E3:FD:2C`<br/>
           `inet addr:192.168.11.2  Bcast:192.168.11.3  Mask:255.255.255.252`
           `UP BROADCAST MULTICAST  MTU:1500  Metric:1`
           `RX packets:0 errors:0 dropped:0 overruns:0 frame:0`
