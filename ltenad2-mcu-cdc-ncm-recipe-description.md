@@ -48,3 +48,16 @@ Rest of required and dependent modules should be present automatically to iptabl
 
 ## Kernel module initialization
 Inicialization is done by [mount-usb-gadget](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/files/mount-usb-gadget) file. This file is placed to /etc/init.d/ directory and is executed during startup. In case of need initialization changes, please edit this file.
+
+# Network settings
+The specific network settings are required to establish communication between MCU and PC using this BeagleBone Black distribution.
+* MCU is connected to BeagleBone Black through USB connector.
+* PC is connected to BeagleBone Black through Ethernet connector.
+* MCU and PC are just aliases in this case. In a fact, both of them can be any kind of devicec with USB or ethernet interface. For instance two PC'c, two Raspberry's etc.
+
+Becouse of packet forwarding, there have to be static IP addresses set on  MCU and PC side.
+
+## MCU network settings
+## PC network settings
+## BeagleBone network settings
+## BeagleBone packet forwarding
