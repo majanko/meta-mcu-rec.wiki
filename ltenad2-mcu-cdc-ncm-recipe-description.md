@@ -104,7 +104,7 @@ Output of command should look like this:<br/>
 `root@beaglebone:~# iptables -t nat -L -n -v`<br/>
 `Chain PREROUTING (policy ACCEPT 1399 packets, 188K bytes)`<br/>
  `pkts bytes target     prot opt in     out     source               destination`<br/>
-  &nbsp;&nbsp;`0&nbsp;&nbsp;&nbsp;512&nbsp;DNAT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcp&nbsp;&nbsp;--&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.0.0.0/0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;192.168.11.2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcp dpt:23451&nbsp;<br/>to:192.168.140.217:451`
+  &nbsp;&nbsp;`0`&nbsp;&nbsp;&nbsp;`512`&nbsp;`DNAT`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tcp&nbsp;&nbsp;--&nbsp;&nbsp;`*`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`*`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`0.0.0.0/0`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`192.168.11.2`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tcp`&nbsp;`dpt:23451`&nbsp;<br/>`to:192.168.140.217:451`
     `0     0 DNAT       udp  --  *      *       0.0.0.0/0            192.168.11.2         udp dpt:23451 to:192.168.140.217:451`<br/>
     `0   256 DNAT       udp  --  *      *       0.0.0.0/0            192.168.140.218      udp dpt:451 to:192.168.1.1:23451`<br/>
     `0     0 DNAT       tcp  --  *      *       0.0.0.0/0            192.168.140.218      tcp dpt:451 to:192.168.1.1:23451`<br/>
