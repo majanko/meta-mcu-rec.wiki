@@ -53,11 +53,20 @@ Inicialization is done by [mount-usb-gadget](https://github.com/majanko/meta-mcu
 The specific network settings are required to establish communication between MCU and PC using this BeagleBone Black distribution.
 * MCU is connected to BeagleBone Black through USB connector.
 * PC is connected to BeagleBone Black through Ethernet connector.
-* MCU and PC are just aliases in this case. In a fact, both of them can be any kind of devicec with USB or ethernet interface. For instance two PC'c, two Raspberry's etc.
+* MCU and PC are just aliases in this case. In a fact, both of them can be any kind of devices with USB or ethernet interface. For instance two PC'c, two Raspberry's etc.
 
-Becouse of packet forwarding, there have to be static IP addresses set on  MCU and PC side.
+Becouse of packet forwarding, there have to be static IP addresses set on  MCU and PC side. Network mask is optional parameter in case of give internet access to BeagleBone Black from PC or MCU. In this case defaiul gateway on BeagleBone Black have to by set to PC IP address or MCU IP address.
 
 ## MCU network settings
+
+Required static IP address: 192.168.140.217
+Optional network mask: 255.255.255.252
+
 ## PC network settings
+
+
+Required static IP address: 192.168.11.1
+Optional network mask: 255.255.255.252
+
 ## BeagleBone network settings
 ## BeagleBone packet forwarding
