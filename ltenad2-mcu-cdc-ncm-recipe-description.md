@@ -83,19 +83,19 @@ Optional network mask: 255.255.255.252
 Packet forwarding rules are set for specified IP address and ports TCP/UDP ports: 23451, 451. If necessary additional rules can be added to rules record or existing rules can be changed. Existing forwarding rules are set by this commands:
 
 Packet forwarding start:
-echo 1 > /proc/sys/net/ipv4/ip_forward
+`echo 1 > /proc/sys/net/ipv4/ip_forward`
 
-Forward incomming TCP packets on eth0 interface to MCU:
-/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451
+Forward incomming TCP packets on eth0 interface to MCU:<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451`
 
-Forward incomming UDP packets on eth0 interface to MCU:
-/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451
+Forward incomming UDP packets on eth0 interface to MCU:<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.11.2 --dport 23451 -j DNAT --to 192.168.140.217:451`
 
-Forward incomming TCP packets on usb0 interface to PC:
-/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451
+Forward incomming TCP packets on usb0 interface to PC:<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING -p udp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451`
 
-Forward incomming UDP packets on usb0 interface to PC:
-/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451
+Forward incomming UDP packets on usb0 interface to PC:<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING -p tcp -d 192.168.140.218 --dport 451 -j DNAT --to 192.168.1.1:23451`
 
-To list statistics and active forward channels on running BeagleBoard Bone type command:
-/usr/sbin/iptables -t nat -L -n -v
+To list statistics and active forward channels on running BeagleBoard Bone type command:<br/>
+`/usr/sbin/iptables -t nat -L -n -v`
