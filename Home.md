@@ -5,4 +5,4 @@ This layer contains bitbake recipe and configuration files for building image wi
 
 ## Bitbake recipe
 Bitbake prepares a recipe with Beaglebone as connection of the MCU to the PC.
-Target recipe name is ltenad2-mcu-cdc-ncm. Execution prepares files for SD CARD with settings mentioned higher. 
+Target recipe name is ltenad2-mcu-cdc-ncm. Execution prepares files for SD CARD with settings described higher. 
