@@ -59,13 +59,13 @@ Becouse of packet forwarding, there have to be static IP addresses set on  MCU a
 
 ## MCU network settings
 
-Required static IP address: 192.168.140.217
+Required static IP address: 192.168.140.217<br/>
 Optional network mask: 255.255.255.252
 
 ## PC network settings
 
 
-Required static IP address: 192.168.11.1
+Required static IP address: 192.168.11.1<br/>
 Optional network mask: 255.255.255.252
 
 ## BeagleBone network settings
