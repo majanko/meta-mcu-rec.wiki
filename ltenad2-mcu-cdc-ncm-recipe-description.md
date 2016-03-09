@@ -22,4 +22,4 @@ In this case, BeagleBone Black is configured as connection of the MCU to the PC.
 Required kernel modules are configured in recipe [usb-cdc-ncm-gadget-init5-start.bb ](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/usb-cdc-ncm-gadget-init5-start.bb) used by ltenad2-mcu-cdc-ncm recipe and in kernel .append [configuration](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/recipes-linux/linux-mainline_3.8.bbappend) file. 
 
 ## Kernel module initialization
-Inicialization is done by [file](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/files/mount-usb-gadget). This file is placed to /etc/init.d/ directory and is executed during startup. 
+Inicialization is done by [mount-usb-gadget](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/files/mount-usb-gadget) file. This file is placed to /etc/init.d/ directory and is executed during startup. If case of need initialization changes, please edit this file.
