@@ -5,4 +5,4 @@ Port forwarding on specified TCP/UDP ports.
 
 ## Bitbake recipe
 Bitbake prepares a recipe with Beaglebone as connection of the MCU to the PC.
-Target recipe name is ltenad2-mcu-cdc-ncm. Execution prepares files for SD CARD with settings mentioned above. 
+Target recipe name is ltenad2-mcu-cdc-ncm. Execution prepares files for SD CARD with settings mentioned higher. 
