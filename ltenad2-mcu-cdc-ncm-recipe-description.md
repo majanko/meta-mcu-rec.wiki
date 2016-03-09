@@ -18,4 +18,4 @@ In this case, BeagleBone Black is configured as connection of the MCU to the PC.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`collisions:0 txqueuelen:1000`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`RX bytes:33723 (32.9 KiB)  TX bytes:10920 (10.6 KiB)`<br/>
 
-Required kernel modules are configured in recipe itself and in kernel .append configuration file.
+Required kernel modules are configured in recipe [usb-cdc-ncm-gadget-init5-start.bb ](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/usb-cdc-ncm-gadget-init5-start.bb) called from ltenad2-mcu-cdc-ncm recipe and in kernel .append [configuration](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/recipes-linux/linux-mainline_3.8.bbappend) file.
