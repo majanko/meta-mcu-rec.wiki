@@ -19,7 +19,26 @@ In this case, BeagleBone Black is configured as connection of the MCU to the PC.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`RX bytes:33723 (32.9 KiB)  TX bytes:10920 (10.6 KiB)`<br/>
 
 ## Kernel modules configuration
-Required kernel modules are configured in recipe [usb-cdc-ncm-gadget-init5-start.bb ](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/usb-cdc-ncm-gadget-init5-start.bb) used by ltenad2-mcu-cdc-ncm recipe and in kernel .append [configuration](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/recipes-linux/linux-mainline_3.8.bbappend) file. 
+Required kernel modules are configured in recipe [usb-cdc-ncm-gadget-init5-start.bb ](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/usb-cdc-ncm-gadget-init5-start.bb) used by ltenad2-mcu-cdc-ncm recipe and in kernel .append [configuration](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/recipes-linux/linux-mainline_3.8.bbappend) file. In these files are configured USB CDC_NCM kernel modules, IP tables modules and required dependencies.
+
+## USB kernel modules
+To configure VLAN on vitual ethernet over USB is needed CDC_NCM module. The module depends on modules:
+* cdc_subset
+* cdc_ether
+* usbnet
+* g_ether
+
+Physical location of modules on file system:
+
+
+## IP tables kernel modules
+To configure IP tables packet forwarding are xt modules needed:
+* xt_REDIRECT
+* xt_tcpudp
+* xt_nat
+Physical location of modules on file system:
+
+Rest of required and dependent modules should be present automatically to iptables compilation.
 
 ## Kernel module initialization
 Inicialization is done by [mount-usb-gadget](https://github.com/majanko/meta-mcu-rec/blob/master/recipes/usb-cdc-ncm-gadget-init5-start/files/mount-usb-gadget) file. This file is placed to /etc/init.d/ directory and is executed during startup. In case of need initialization changes, please edit this file.
