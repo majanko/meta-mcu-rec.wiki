@@ -88,14 +88,14 @@ Packet forwarding start:
 `echo 1 > /proc/sys/net/ipv4/ip_forward`
 
 Used forward commands:<br/>
-`/usr/sbin/iptables -t nat -A PREROUTING  -p tcp -d 192.168.11.2    --dport 23451 -j DNAT --to-destination 160.48.199.181:451`
-`/usr/sbin/iptables -t nat -A POSTROUTING -p tcp -d 160.48.199.181  --dport 451   -j SNAT --to-source      160.48.199.182:451`
-`/usr/sbin/iptables -t nat -A PREROUTING  -p tcp -d 160.48.199.182  --dport 451   -j DNAT --to-destination 192.168.11.1:23451`
-`/usr/sbin/iptables -t nat -A POSTROUTING -p tcp -d 192.168.11.1    --dport 23451 -j SNAT --to-source      192.168.11.2:23451`
-`/usr/sbin/iptables -t nat -A PREROUTING  -p udp -d 192.168.11.2    --dport 23451 -j DNAT --to-destination 160.48.199.181:451`
-`/usr/sbin/iptables -t nat -A POSTROUTING -p udp -d 160.48.199.181  --dport 451   -j SNAT --to-source      160.48.199.182:451`
-`/usr/sbin/iptables -t nat -A PREROUTING  -p udp -d 160.48.199.182  --dport 451   -j DNAT --to-destination 192.168.11.1:23451`
-`/usr/sbin/iptables -t nat -A POSTROUTING -p udp -d 192.168.11.1    --dport 23451 -j SNAT --to-source      192.168.11.2:23451`
+`/usr/sbin/iptables -t nat -A PREROUTING  -p tcp -d 192.168.11.2    --dport 23451 -j DNAT --to-destination 160.48.199.181:451`<br/>
+`/usr/sbin/iptables -t nat -A POSTROUTING -p tcp -d 160.48.199.181  --dport 451   -j SNAT --to-source      160.48.199.182:451`<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING  -p tcp -d 160.48.199.182  --dport 451   -j DNAT --to-destination 192.168.11.1:23451`<br/>
+`/usr/sbin/iptables -t nat -A POSTROUTING -p tcp -d 192.168.11.1    --dport 23451 -j SNAT --to-source      192.168.11.2:23451`<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING  -p udp -d 192.168.11.2    --dport 23451 -j DNAT --to-destination 160.48.199.181:451`<br/>
+`/usr/sbin/iptables -t nat -A POSTROUTING -p udp -d 160.48.199.181  --dport 451   -j SNAT --to-source      160.48.199.182:451`<br/>
+`/usr/sbin/iptables -t nat -A PREROUTING  -p udp -d 160.48.199.182  --dport 451   -j DNAT --to-destination 192.168.11.1:23451`<br/>
+`/usr/sbin/iptables -t nat -A POSTROUTING -p udp -d 192.168.11.1    --dport 23451 -j SNAT --to-source      192.168.11.2:23451`<br/>
 
 To list statistics and active forward channels on running BeagleBoard Bone type command:<br/>
 `/usr/sbin/iptables -t nat -L -n -v`
